@@ -27,6 +27,28 @@
         };
     };
 
+    combos {
+        compatible = "zmk,combos";
+
+        // Tab + Q
+        grave {
+            timeout-ms = <18>;
+            require-prior-idle-ms = <50>;
+            key-positions = <0 1>;
+            bindings = <&kp GRAVE>;
+            layers = <0>;
+        };
+
+        // P + Backspace
+        backslash {
+            timeout-ms = <18>;
+            require-prior-idle-ms = <50>;
+            key-positions = <10 11>;
+            bindings = <&kp BACKSLASH>;
+            layers = <0>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
