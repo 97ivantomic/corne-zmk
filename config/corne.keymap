@@ -65,6 +65,14 @@
             bindings = <&kp BACKSLASH>;
             layers = <0>;
         };
+
+        // both Shifts
+        caps_lock {
+            timeout-ms = <30>;
+            key-positions = <24 35>;
+            bindings = <&kp CAPSLOCK>;
+            layers = <0>;
+        };
     };
 
     keymap {
@@ -91,7 +99,7 @@
         Symbols {
             bindings = <
 &kp TILDE  &kp EXCL   &kp AT  &kp HASH  &kp DLLR  &kp PRCNT       &kp CARET  &kp AMPS        &kp ASTRK     &kp LPAR          &kp RPAR           &kp BSPC
-&kp LCTRL  &kp UNDER  &trans  &kp LALT  &trans    &kp CAPSLOCK    &kp GRAVE  &kp MINUS       &kp EQUAL     &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp BACKSLASH
+&kp LCTRL  &kp UNDER  &trans  &kp LALT  &trans    &trans          &kp GRAVE  &kp MINUS       &kp EQUAL     &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp BACKSLASH
 &kp LSHFT  &trans     &trans  &trans    &trans    &trans          &md_fence  &kp UNDERSCORE  &kp PLUS      &kp LEFT_BRACE    &kp RIGHT_BRACE    &kp PIPE
                               &kp LGUI  &trans    &kp SPACE       &kp RET    &mo 3           &kp LEFT_ALT
             >;
