@@ -27,10 +27,10 @@
             bindings = <&kp>, <&kp>;
         };
 
-        mt_bal: mod_tap_balanced {
+        mt_hp: mod_tap_hold_preferred {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            flavor = "balanced";
+            flavor = "hold-preferred";
             tapping-term-ms = <200>;
             quick-tap-ms = <175>;
             bindings = <&kp>, <&kp>;
@@ -73,7 +73,7 @@
         Base {
             bindings = <
 &kp TAB    &kp Q  &kp W  &kp E     &kp R        &kp T        &kp Y    &kp U        &kp I                &kp O    &kp P     &kp BSPC
-&mt_bal LCTRL ESCAPE  &kp A  &kp S  &kp D     &kp F        &kp G        &kp H    &hmr RGUI J  &hmr RALT K          &hmr RCTRL L  &hmr RSHFT SEMI  &kp SINGLE_QUOTE
+&mt_hp LCTRL ESCAPE   &kp A  &kp S  &kp D     &kp F        &kp G        &kp H    &hmr RGUI J  &hmr RALT K          &hmr RCTRL L  &hmr RSHFT SEMI  &kp SINGLE_QUOTE
 &kp LSHFT  &kp Z  &kp X  &kp C     &kp V        &kp B        &kp N    &kp M        &kp COMMA            &kp DOT  &kp FSLH  &kp RSHFT
                          &kp LGUI  &lt 2 MINUS  &kp SPACE    &kp RET  &lt 1 EQUAL  &mt LEFT_ALT DELETE
             >;
