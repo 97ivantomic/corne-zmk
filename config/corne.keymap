@@ -48,6 +48,13 @@
             quick-tap-ms = <175>;
             bindings = <&kp>, <&kp>;
         };
+
+        td_caps: tap_dance_caps {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&caps_word>, <&kp CAPSLOCK>;
+        };
     };
 
     macros {
@@ -80,10 +87,10 @@
         };
 
         // both Shifts
-        caps_lock {
+        caps {
             timeout-ms = <30>;
             key-positions = <24 35>;
-            bindings = <&kp CAPSLOCK>;
+            bindings = <&td_caps>;
             layers = <0>;
         };
     };
