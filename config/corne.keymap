@@ -73,24 +73,6 @@
     combos {
         compatible = "zmk,combos";
 
-        // Tab + Q
-        grave {
-            timeout-ms = <18>;
-            require-prior-idle-ms = <50>;
-            key-positions = <0 1>;
-            bindings = <&kp GRAVE>;
-            layers = <BASE>;
-        };
-
-        // P + Backspace
-        backslash {
-            timeout-ms = <18>;
-            require-prior-idle-ms = <50>;
-            key-positions = <10 11>;
-            bindings = <&kp BACKSLASH>;
-            layers = <BASE>;
-        };
-
         // both Shifts
         caps {
             timeout-ms = <30>;
@@ -115,7 +97,7 @@
         //                         │  Cmd  │   -   │ Space │   │ Enter │   =   │  Del  │
         //                         │       │ (→Sym)│       │   │       │ (→Num)│ (Alt) │
         //                         ╰───────┴───────┴───────╯   ╰───────┴───────┴───────╯
-        // Combos: Tab+Q types `, P+Bspc types \, both Shifts toggle Caps Word.
+        // Combo: both Shifts toggle Caps Word.
         Base {
             bindings = <
 &kp TAB    &kp Q  &kp W  &kp E     &kp R        &kp T        &kp Y    &kp U        &kp I                &kp O    &kp P     &kp BSPC
