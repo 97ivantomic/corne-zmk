@@ -143,17 +143,17 @@
         // ╭───────┬───────┬───────┬───────┬───────┬───────╮   ╭───────┬───────┬───────┬───────┬───────┬───────╮
         // │  F11  │   F1  │   F2  │   F3  │   F4  │   F5  │   │   F6  │   F7  │   F8  │   F9  │  F10  │  F12  │
         // ├───────┼───────┼───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┼───────┼───────┤
-        // │  Ctl  │  Ctl  │  Alt  │  Cmd  │ Shift │  Caps │   │       │  Vol- │  Mute │  Vol+ │ BT prv│  BT 0 │
+        // │  Ctl  │  Ctl  │  Alt  │  Cmd  │ Shift │  Caps │   │  Bri+ │  Vol- │  Mute │  Vol+ │ BT prv│  BT 0 │
         // ├───────┼───────┼───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┼───────┼───────┤
-        // │ Shift │       │       │       │       │       │   │       │  Prev │  Play │  Next │ BT nxt│ BT clr│
+        // │ Shift │       │       │       │       │       │   │  Bri- │  Prev │  Play │  Next │ BT nxt│ BT clr│
         // ╰───────┴───────┴───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┴───────┴───────╯
         //                         │  Cmd  │  held │ Space │   │ Enter │  held │  Alt  │
         //                         ╰───────┴───────┴───────╯   ╰───────┴───────┴───────╯
         Function {
             bindings = <
 &kp F11     &kp F1     &kp F2      &kp F3        &kp F4        &kp F5        &kp F6     &kp F7          &kp F8            &kp F9        &kp F10  &kp F12
-&kp LCTRL   &kp LCTRL  &kp LALT    &kp LEFT_GUI  &kp LSHFT     &kp CAPSLOCK  &none      &kp C_VOL_DN    &kp C_MUTE        &kp C_VOL_UP  &bt BT_PRV  &bt BT_SEL 0
-&kp LSHIFT  &none      &none       &none         &none         &none         &none      &kp C_PREVIOUS  &kp C_PLAY_PAUSE  &kp C_NEXT    &bt BT_NXT  &bt BT_CLR
+&kp LCTRL   &kp LCTRL  &kp LALT    &kp LEFT_GUI  &kp LSHFT     &kp CAPSLOCK  &kp C_BRI_UP  &kp C_VOL_DN    &kp C_MUTE        &kp C_VOL_UP  &bt BT_PRV  &bt BT_SEL 0
+&kp LSHIFT  &none      &none       &none         &none         &none         &kp C_BRI_DN  &kp C_PREVIOUS  &kp C_PLAY_PAUSE  &kp C_NEXT    &bt BT_NXT  &bt BT_CLR
                                    &kp LGUI      &trans        &kp SPACE     &kp ENTER  &trans          &kp LALT
             >;
         };
