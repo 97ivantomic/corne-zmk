@@ -75,6 +75,15 @@
         };
     };
 
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+
+        fn_layer {
+            if-layers = <NUM SYM>;
+            then-layer = <FN>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
@@ -107,7 +116,7 @@
         // ├───────┼───────┼───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┼───────┼───────┤
         // │ Shift │       │       │       │       │       │   │       │       │       │       │  PgDn │  End  │
         // ╰───────┴───────┴───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┴───────┴───────╯
-        //                         │  Cmd  │       │ Space │   │ Enter │  held │  Alt  │
+        //                         │  Cmd  │   -   │ Space │   │ Enter │  held │  Alt  │
         //                         │       │ (→Fn) │       │   │       │       │       │
         //                         ╰───────┴───────┴───────╯   ╰───────┴───────┴───────╯
         Numbers {
@@ -115,7 +124,7 @@
 &kp GRAVE  &kp N1     &kp N2    &kp N3    &kp N4     &kp N5     &kp N6    &kp N7    &kp N8    &kp N9     &kp N0     &kp BSPC
 &kp LCTRL  &kp LCTRL  &kp LALT  &kp LGUI  &kp LSHFT  &none      &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT  &kp PG_UP  &kp HOME
 &kp LSHFT  &none      &none     &none     &none      &none      &none     &none     &none     &none      &kp PG_DN  &kp END
-                                &kp LGUI  &mo FN     &kp SPACE  &kp RET   &trans    &kp LALT
+                                &kp LGUI  &trans     &kp SPACE  &kp RET   &trans    &kp LALT
             >;
         };
 
@@ -127,7 +136,7 @@
         // ├───────┼───────┼───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┼───────┼───────┤
         // │ Shift │       │       │       │       │       │   │       │   -   │   =   │   {   │   }   │   |   │
         // ╰───────┴───────┴───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┴───────┴───────╯
-        //                         │  Cmd  │  held │ Space │   │ Enter │       │  Alt  │
+        //                         │  Cmd  │  held │ Space │   │ Enter │   =   │  Alt  │
         //                         │       │       │       │   │       │ (→Fn) │       │
         //                         ╰───────┴───────┴───────╯   ╰───────┴───────┴───────╯
         Symbols {
@@ -135,7 +144,7 @@
 &kp TILDE  &kp EXCL   &kp AT    &kp HASH  &kp DLLR   &kp PRCNT  &kp CARET  &kp AMPS   &kp ASTRK  &kp LPAR  &kp RPAR  &kp BSPC
 &kp LCTRL  &kp LCTRL  &kp LALT  &kp LGUI  &kp LSHFT  &none      &md_fence  &kp UNDER  &kp PLUS   &kp LBKT  &kp RBKT  &kp BSLH
 &kp LSHFT  &none      &none     &none     &none      &none      &none      &kp MINUS  &kp EQUAL  &kp LBRC  &kp RBRC  &kp PIPE
-                                &kp LGUI  &trans     &kp SPACE  &kp RET    &mo FN     &kp LALT
+                                &kp LGUI  &trans     &kp SPACE  &kp RET    &trans     &kp LALT
             >;
         };
 
