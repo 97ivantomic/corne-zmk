@@ -8,6 +8,11 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 
+#define BASE 0
+#define NUM 1
+#define SYM 2
+#define FN 3
+
 &lt { tapping-term-ms = <100>; };
 
 &mt { tapping-term-ms = <100>; quick-tap-ms = <175>; };
@@ -74,7 +79,7 @@
             require-prior-idle-ms = <50>;
             key-positions = <0 1>;
             bindings = <&kp GRAVE>;
-            layers = <0>;
+            layers = <BASE>;
         };
 
         // P + Backspace
@@ -83,7 +88,7 @@
             require-prior-idle-ms = <50>;
             key-positions = <10 11>;
             bindings = <&kp BACKSLASH>;
-            layers = <0>;
+            layers = <BASE>;
         };
 
         // both Shifts
@@ -91,40 +96,84 @@
             timeout-ms = <30>;
             key-positions = <24 35>;
             bindings = <&td_caps>;
-            layers = <0>;
+            layers = <BASE>;
         };
     };
 
     keymap {
         compatible = "zmk,keymap";
 
+        // Tap on top, (hold) below; → switches layer; held is the layer key being held.
+        // ╭───────┬───────┬───────┬───────┬───────┬───────╮   ╭───────┬───────┬───────┬───────┬───────┬───────╮
+        // │  Tab  │   Q   │   W   │   E   │   R   │   T   │   │   Y   │   U   │   I   │   O   │   P   │  Bspc │
+        // ├───────┼───────┼───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┼───────┼───────┤
+        // │  Esc  │   A   │   S   │   D   │   F   │   G   │   │   H   │   J   │   K   │   L   │   ;   │   '   │
+        // │ (Ctl) │ (Ctl) │ (Alt) │ (Cmd) │(Shift)│       │   │       │(Shift)│ (Cmd) │ (Alt) │ (Ctl) │       │
+        // ├───────┼───────┼───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┼───────┼───────┤
+        // │ Shift │   Z   │   X   │   C   │   V   │   B   │   │   N   │   M   │   ,   │   .   │   /   │ Shift │
+        // ╰───────┴───────┴───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┴───────┴───────╯
+        //                         │  Cmd  │   -   │ Space │   │ Enter │   =   │  Del  │
+        //                         │       │ (→Sym)│       │   │       │ (→Num)│ (Alt) │
+        //                         ╰───────┴───────┴───────╯   ╰───────┴───────┴───────╯
+        // Combos: Tab+Q types `, P+Bspc types \, both Shifts toggle Caps Word.
         Base {
             bindings = <
 &kp TAB    &kp Q  &kp W  &kp E     &kp R        &kp T        &kp Y    &kp U        &kp I                &kp O    &kp P     &kp BSPC
 &mt_hp LCTRL ESCAPE   &hml LCTRL A  &hml LALT S  &hml LGUI D  &hml LSHFT F  &kp G        &kp H    &hmr RSHFT J  &hmr RGUI K          &hmr LALT L  &hmr RCTRL SEMI  &kp SINGLE_QUOTE
 &kp LSHFT  &kp Z  &kp X  &kp C     &kp V        &kp B        &kp N    &kp M        &kp COMMA            &kp DOT  &kp FSLH  &kp RSHFT
-                         &kp LGUI  &lt 2 MINUS  &kp SPACE    &kp RET  &lt 1 EQUAL  &mt LEFT_ALT DELETE
+                         &kp LGUI  &lt SYM MINUS  &kp SPACE    &kp RET  &lt NUM EQUAL  &mt LEFT_ALT DELETE
             >;
         };
 
+        // ╭───────┬───────┬───────┬───────┬───────┬───────╮   ╭───────┬───────┬───────┬───────┬───────┬───────╮
+        // │   `   │   1   │   2   │   3   │   4   │   5   │   │   6   │   7   │   8   │   9   │   0   │  Bspc │
+        // ├───────┼───────┼───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┼───────┼───────┤
+        // │  Ctl  │  Ctl  │  Alt  │  Cmd  │ Shift │       │   │  Left │  Down │   Up  │ Right │  PgUp │  Home │
+        // ├───────┼───────┼───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┼───────┼───────┤
+        // │ Shift │       │       │       │       │       │   │       │       │       │       │  PgDn │  End  │
+        // ╰───────┴───────┴───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┴───────┴───────╯
+        //                         │  Cmd  │       │ Space │   │ Enter │  held │  Alt  │
+        //                         │       │ (→Fn) │       │   │       │       │       │
+        //                         ╰───────┴───────┴───────╯   ╰───────┴───────┴───────╯
         Numbers {
             bindings = <
 &kp GRAVE  &kp N1          &kp N2     &kp N3    &kp N4        &kp N5       &kp N6    &kp N7    &kp N8        &kp N9     &kp N0    &kp BSPC
 &kp LCTRL  &kp LCTRL       &kp LALT   &kp LEFT_GUI  &kp LEFT_SHIFT  &none        &kp LEFT  &kp DOWN  &kp UP        &kp RIGHT  &kp PAGE_UP  &kp HOME
 &kp LSHFT  &none           &none      &none     &none         &none        &none     &none     &none         &none      &kp PAGE_DOWN  &kp END
-                                      &kp LGUI  &mo 3         &kp SPACE    &kp RET   &trans    &kp LEFT_ALT
+                                      &kp LGUI  &mo FN         &kp SPACE    &kp RET   &trans    &kp LEFT_ALT
             >;
         };
 
+        // [ ] \ type š đ ž on the Croatian layout.
+        // ╭───────┬───────┬───────┬───────┬───────┬───────╮   ╭───────┬───────┬───────┬───────┬───────┬───────╮
+        // │   ~   │   !   │   @   │   #   │   $   │   %   │   │   ^   │   &   │   *   │   (   │   )   │  Bspc │
+        // ├───────┼───────┼───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┼───────┼───────┤
+        // │  Ctl  │  Ctl  │  Alt  │  Cmd  │ Shift │   ~   │   │   `   │   _   │   +   │   [   │   ]   │   \   │
+        // ├───────┼───────┼───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┼───────┼───────┤
+        // │ Shift │       │       │       │       │       │   │  ```  │   -   │   =   │   {   │   }   │   |   │
+        // ╰───────┴───────┴───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┴───────┴───────╯
+        //                         │  Cmd  │  held │ Space │   │ Enter │       │  Alt  │
+        //                         │       │       │       │   │       │ (→Fn) │       │
+        //                         ╰───────┴───────┴───────╯   ╰───────┴───────┴───────╯
         Symbols {
             bindings = <
 &kp TILDE  &kp EXCL   &kp AT  &kp HASH  &kp DLLR  &kp PRCNT       &kp CARET  &kp AMPS        &kp ASTRK     &kp LPAR          &kp RPAR           &kp BSPC
 &kp LCTRL  &kp LCTRL  &kp LALT  &kp LEFT_GUI  &kp LEFT_SHIFT  &kp TILDE       &kp GRAVE  &kp UNDERSCORE  &kp PLUS      &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp BACKSLASH
 &kp LSHFT  &none      &none   &none     &none     &none           &md_fence  &kp MINUS       &kp EQUAL     &kp LEFT_BRACE    &kp RIGHT_BRACE    &kp PIPE
-                              &kp LGUI  &trans    &kp SPACE       &kp RET    &mo 3           &kp LEFT_ALT
+                              &kp LGUI  &trans    &kp SPACE       &kp RET    &mo FN          &kp LEFT_ALT
             >;
         };
 
+        // Reached by holding both layer thumbs.
+        // ╭───────┬───────┬───────┬───────┬───────┬───────╮   ╭───────┬───────┬───────┬───────┬───────┬───────╮
+        // │  F11  │   F1  │   F2  │   F3  │   F4  │   F5  │   │   F6  │   F7  │   F8  │   F9  │  F10  │  F12  │
+        // ├───────┼───────┼───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┼───────┼───────┤
+        // │  Ctl  │  Ctl  │  Alt  │  Cmd  │ Shift │       │   │       │  Vol- │  Mute │  Vol+ │       │       │
+        // ├───────┼───────┼───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┼───────┼───────┤
+        // │ Shift │       │ BT prv│  BT 0 │ BT nxt│ BT clr│   │       │  Prev │  Play │  Next │       │       │
+        // ╰───────┴───────┴───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┴───────┴───────╯
+        //                         │  Cmd  │  held │ Space │   │ Enter │  held │  Alt  │
+        //                         ╰───────┴───────┴───────╯   ╰───────┴───────┴───────╯
         Function {
             bindings = <
 &kp F11     &kp F1     &kp F2      &kp F3        &kp F4        &kp F5        &kp F6     &kp F7          &kp F8            &kp F9        &kp F10  &kp F12
