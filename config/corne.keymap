@@ -53,13 +53,6 @@
             quick-tap-ms = <175>;
             bindings = <&kp>, <&kp>;
         };
-
-        td_caps: tap_dance_caps {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <200>;
-            bindings = <&caps_word>, <&kp CAPSLOCK>;
-        };
     };
 
     macros {
@@ -77,7 +70,7 @@
         caps {
             timeout-ms = <30>;
             key-positions = <24 35>;
-            bindings = <&td_caps>;
+            bindings = <&caps_word>;
             layers = <BASE>;
         };
     };
@@ -150,7 +143,7 @@
         // ╭───────┬───────┬───────┬───────┬───────┬───────╮   ╭───────┬───────┬───────┬───────┬───────┬───────╮
         // │  F11  │   F1  │   F2  │   F3  │   F4  │   F5  │   │   F6  │   F7  │   F8  │   F9  │  F10  │  F12  │
         // ├───────┼───────┼───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┼───────┼───────┤
-        // │  Ctl  │  Ctl  │  Alt  │  Cmd  │ Shift │       │   │       │  Vol- │  Mute │  Vol+ │       │       │
+        // │  Ctl  │  Ctl  │  Alt  │  Cmd  │ Shift │  Caps │   │       │  Vol- │  Mute │  Vol+ │       │       │
         // ├───────┼───────┼───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┼───────┼───────┤
         // │ Shift │       │ BT prv│  BT 0 │ BT nxt│ BT clr│   │       │  Prev │  Play │  Next │       │       │
         // ╰───────┴───────┴───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┴───────┴───────╯
@@ -159,7 +152,7 @@
         Function {
             bindings = <
 &kp F11     &kp F1     &kp F2      &kp F3        &kp F4        &kp F5        &kp F6     &kp F7          &kp F8            &kp F9        &kp F10  &kp F12
-&kp LCTRL   &kp LCTRL  &kp LALT    &kp LEFT_GUI  &kp LSHFT     &none         &none      &kp C_VOL_DN    &kp C_MUTE        &kp C_VOL_UP  &none    &none
+&kp LCTRL   &kp LCTRL  &kp LALT    &kp LEFT_GUI  &kp LSHFT     &kp CAPSLOCK  &none      &kp C_VOL_DN    &kp C_MUTE        &kp C_VOL_UP  &none    &none
 &kp LSHIFT  &none      &bt BT_PRV  &bt BT_SEL 0  &bt BT_NXT    &bt BT_CLR    &none      &kp C_PREVIOUS  &kp C_PLAY_PAUSE  &kp C_NEXT    &none    &none
                                    &kp LGUI      &trans        &kp SPACE     &kp ENTER  &trans          &kp LALT
             >;
