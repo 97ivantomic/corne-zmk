@@ -19,7 +19,7 @@
 
 / {
     behaviors {
-        hml: home_row_mod_left {
+        mtl: mod_tap_left {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "balanced";
@@ -32,7 +32,7 @@
             bindings = <&kp>, <&kp>;
         };
 
-        hmr: home_row_mod_right {
+        mtr: mod_tap_right {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "balanced";
@@ -114,7 +114,7 @@
         Base {
             bindings = <
 &mta LS(LC(LA(LGUI))) TAB  &kp Q         &kp W        &kp E        &kp R          &kp T      &kp Y    &kp U          &kp I         &kp O        &kp P            &kp BSPC
-&mt_hp LCTRL ESC  &hml LCTRL A  &hml LALT S  &hml LGUI D  &hml LSHFT F   &kp G      &kp H    &hmr RSHFT J   &hmr RGUI K   &hmr LALT L  &hmr RCTRL SEMI  &kp SQT
+&mt_hp LCTRL ESC  &mtl LCTRL A  &mtl LALT S  &mtl LGUI D  &mtl LSHFT F   &kp G      &kp H    &mtr RSHFT J   &mtr RGUI K   &mtr LALT L  &mtr RCTRL SEMI  &kp SQT
 &kp LSHFT         &kp Z         &kp X        &kp C        &kp V          &kp B      &kp N    &kp M          &kp COMMA     &kp DOT      &kp FSLH         &kp RSHFT
                                              &kp LGUI     &lt SYM MINUS  &kp SPACE  &kp RET  &lt NUM EQUAL  &mt LALT DEL
             >;
