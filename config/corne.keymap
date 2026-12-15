@@ -123,9 +123,9 @@
         // ╭───────┬───────┬───────┬───────┬───────┬───────╮   ╭───────┬───────┬───────┬───────┬───────┬───────╮
         // │   `   │   1   │   2   │   3   │   4   │   5   │   │   6   │   7   │   8   │   9   │   0   │  Bspc │
         // ├───────┼───────┼───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┼───────┼───────┤
-        // │  Ctl  │  Ctl  │  Alt  │  Cmd  │ Shift │       │   │  Left │  Down │   Up  │ Right │  PgUp │  Home │
+        // │  Ctl  │  Ctl  │  Alt  │  Cmd  │ Shift │       │   │  Left │  Down │   Up  │ Right │       │       │
         // ├───────┼───────┼───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┼───────┼───────┤
-        // │ Shift │       │       │       │       │       │   │       │       │       │       │  PgDn │  End  │
+        // │ Shift │       │       │       │       │       │   │  Home │  PgDn │  PgUp │  End  │       │       │
         // ╰───────┴───────┴───────┼───────┼───────┼───────┤   ├───────┼───────┼───────┼───────┴───────┴───────╯
         //                         │  Cmd  │   -   │ Space │   │ Enter │  held │  Alt  │
         //                         │       │ (→Fn) │       │   │       │       │       │
@@ -133,8 +133,8 @@
         Numbers {
             bindings = <
 &kp GRAVE  &kp N1     &kp N2    &kp N3    &kp N4     &kp N5     &kp N6    &kp N7    &kp N8    &kp N9     &kp N0     &trans
-&kp LCTRL  &kp LCTRL  &kp LALT  &kp LGUI  &kp LSHFT  &none      &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT  &kp PG_UP  &kp HOME
-&trans     &none      &none     &none     &none      &none      &none     &none     &none     &none      &kp PG_DN  &kp END
+&kp LCTRL  &kp LCTRL  &kp LALT  &kp LGUI  &kp LSHFT  &none      &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT  &none      &none
+&trans     &none      &none     &none     &none      &none      &kp HOME  &kp PG_DN &kp PG_UP &kp END    &none      &none
                                 &trans    &trans     &trans     &trans    &trans    &kp LALT
             >;
         };
